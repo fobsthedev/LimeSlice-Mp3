@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
         if (isGranted) {
             startDownloadService()
         } else {
-            Toast.makeText(this, "Notification permission is required for background downloads", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.msg_permission_required), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -59,20 +59,20 @@ class MainActivity : AppCompatActivity() {
                     DownloadService.STATUS_RUNNING -> {
                         stopTimer()
                         progressText.visibility = View.VISIBLE
-                        progressText.text = "Downloading...$progress%"
+                        progressText.text = getString(R.string.downloading_progress, progress)
                         downloadButton.isEnabled = false
                     }
                     DownloadService.STATUS_SUCCESS -> {
                         stopTimer()
-                        progressText.text = "Download complete - Check your Downloads folder"
+                        progressText.text = getString(R.string.msg_download_complete_folder)
                         downloadButton.isEnabled = true
-                        Toast.makeText(this@MainActivity, "Download complete: $title", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.msg_download_complete_title, title), Toast.LENGTH_SHORT).show()
                     }
                     DownloadService.STATUS_FAILED -> {
                         stopTimer()
-                        progressText.text = "Download failed"
+                        progressText.text = getString(R.string.download_failed)
                         downloadButton.isEnabled = true
-                        Toast.makeText(this@MainActivity, "Download failed", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.download_failed), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://buy.stripe.com/8x27sKeHh4nT9cFbyd5Ne00"))
             startActivity(intent)
         }
-        TooltipCompat.setTooltipText(infoButton, "Enjoying the app? Support the developer: Buy me a coffee")
+        TooltipCompat.setTooltipText(infoButton, getString(R.string.tooltip_support_dev))
 
         radioGroup = findViewById(R.id.radioGroup)
         val startText = findViewById<View>(R.id.startText)
@@ -127,7 +127,7 @@ class MainActivity : AppCompatActivity() {
                     isClearingProgrammatically = true
                     ytLink.setText("")
                     isClearingProgrammatically = false
-                    Toast.makeText(this@MainActivity, "Please paste 1 video link, not a playlist.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.msg_error_playlist), Toast.LENGTH_LONG).show()
                     songName.visibility = View.GONE
                     return
                 }
@@ -164,11 +164,11 @@ class MainActivity : AppCompatActivity() {
             if (checkedId == R.id.trimRadioButton) {
                 val url = ytLink.text.toString()
                 if (url.isEmpty()) {
-                    Toast.makeText(this, "Paste a URL first", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.msg_error_empty_url), Toast.LENGTH_SHORT).show()
                     radioGroup.check(R.id.dlFull)
                     return@setOnCheckedChangeListener
                 }
-                Toast.makeText(this, "Extracting metadata...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.msg_extracting_metadata), Toast.LENGTH_SHORT).show()
                 lifecycleScope.launch {
                     try {
                         val info = withContext(Dispatchers.IO) { YoutubeDL.getInstance().getInfo(url) }
@@ -176,7 +176,7 @@ class MainActivity : AppCompatActivity() {
                         endTime.setText(formatSeconds(info.duration.toLong()))
                         setViewsVisible(true)
                     } catch (e: Exception) {
-                        Toast.makeText(this@MainActivity, "Failed to fetch info", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.msg_error_fetch_info), Toast.LENGTH_SHORT).show()
                         radioGroup.check(R.id.dlFull)
                     }
                 }
@@ -202,13 +202,13 @@ class MainActivity : AppCompatActivity() {
     private fun checkPermissionsAndDownload() {
         val url = ytLink.text.toString().trim()
         if (url.isEmpty()) {
-            Toast.makeText(this, "Enter a download URL", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.enter_download_url), Toast.LENGTH_SHORT).show()
             return
         }
 
         val isYouTubeLink = url.contains("youtube", ignoreCase = true) || url.contains("youtu.be", ignoreCase = true)
         if (!isYouTubeLink) {
-            Toast.makeText(this, "Please enter a valid YouTube link", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.msg_error_invalid_youtube_link), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -249,7 +249,7 @@ class MainActivity : AppCompatActivity() {
         timerJob = lifecycleScope.launch {
             var seconds = 0
             while (true) {
-                progressText.text = "Starting download... ${seconds}s"
+                progressText.text = getString(R.string.msg_starting_download_format, seconds)
                 kotlinx.coroutines.delay(1000)
                 seconds++
             }

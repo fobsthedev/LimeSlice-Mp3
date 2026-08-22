@@ -1,11 +1,42 @@
 <resources>
     <string name="app_name">LimeSlice Mp3</string>
 
-        <string name="downloading_progress">Downloading…%1$d%%</string>
-        <string name="download_complete">Download complete</string>
-        <string name="download_failed">Download failed</string>
-        <string name="download_failed_reason">Download failed: %1$s</string>
-        <string name="enter_download_url">Enter a download URL</string>
-        <string name="download_started">Download started</string>
+    <string name="downloading_progress">Downloading…%1$d%%</string>
+    <string name="download_complete">Download complete</string>
+    <string name="download_failed">Download failed</string>
+    <string name="download_failed_reason">Download failed: %1$s</string>
+    <string name="enter_download_url">Enter a download URL</string>
+    <string name="download_started">Download started</string>
 
+    <!-- Layout Strings -->
+    <string name="hint_paste_yt_link">Paste YT Link</string>
+    <string name="text_view">TextView</string>
+    <string name="btn_download_mp3">Download Mp3</string>
+    <string name="label_time_format">HRS:MIN:SEC</string>
+    <string name="label_separator">-</string>
+    <string name="desc_info">Info</string>
+    <string name="radio_slice">Slice</string>
+    <string name="radio_download_full">Download Full</string>
+    <string name="hint_time">00:00:00</string>
+    <string name="label_end">End</string>
+    <string name="label_start">Start</string>
+    <string name="label_instruction">Don\'t like Intro / Outro? slice to your liking</string>
+    <string name="label_song_name">Song Name</string>
+
+    <!-- Code Strings -->
+    <string name="msg_permission_required">Notification permission is required for background downloads</string>
+    <string name="msg_download_complete_folder">Download complete - Check your Downloads folder</string>
+    <string name="msg_download_complete_title">Download complete: %1$s</string>
+    <string name="tooltip_support_dev">Enjoying the app? Support the developer: Buy me a coffee</string>
+    <string name="msg_error_playlist">Please paste 1 video link, not a playlist.</string>
+    <string name="msg_error_empty_url">Paste a URL first</string>
+    <string name="msg_extracting_metadata">Extracting metadata…</string>
+    <string name="msg_error_fetch_info">Failed to fetch info</string>
+    <string name="msg_error_invalid_youtube_link">Please enter a valid YouTube link</string>
+    <string name="msg_starting_download_format">Starting download… %1$ds</string>
+    <string name="msg_starting_download">Starting download…</string>
+    <string name="msg_downloading_title_format">Downloading: %1$s</string>
+    <string name="notification_title">LimeSlice MP3 Download</string>
+    <string name="notification_channel_name">Download Service Channel</string>
+    <string name="default_audio_title">audio</string>
 </resources>

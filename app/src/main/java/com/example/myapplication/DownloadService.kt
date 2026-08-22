@@ -42,7 +42,7 @@ class DownloadService : Service() {
         val startTime = intent.getStringExtra("startTime")
         val endTime = intent.getStringExtra("endTime")
 
-        startForeground(NOTIFICATION_ID, createNotification("Starting download...", 0))
+        startForeground(NOTIFICATION_ID, createNotification(getString(R.string.msg_starting_download), 0))
 
         serviceScope.launch {
             try {
@@ -51,11 +51,11 @@ class DownloadService : Service() {
                     YoutubeDL.getInstance().getInfo(url)
                 }
                 Log.d("DownloadService", "Info fetched: ${info.title}")
-                val title = info.title ?: "audio"
+                val title = info.title ?: getString(R.string.default_audio_title)
                 val sanitizedTitle = sanitizeFileName(cleanTitle(title))
                 val outputDir = File(outputDirPath)
                 
-                updateNotification("Downloading: $title", 0)
+                updateNotification(getString(R.string.msg_downloading_title_format, title), 0)
 
                 val request = YoutubeDLRequest(url).apply {
                     addOption("-x")
@@ -82,7 +82,7 @@ class DownloadService : Service() {
                             Log.d("DownloadService", "Progress update: $p%")
                             lastProgress = p
                             lastUpdateTime = currentTime
-                            updateNotification("Downloading: $title", p)
+                            updateNotification(getString(R.string.msg_downloading_title_format, title), p)
                             broadcastProgress(title, p, STATUS_RUNNING)
                         }
                     }
@@ -94,8 +94,8 @@ class DownloadService : Service() {
                 stopSelf()
 
             } catch (e: Exception) {
-                broadcastProgress("Download failed", 0, STATUS_FAILED)
-                updateNotification("Download failed: ${e.message}", 0, true)
+                broadcastProgress(getString(R.string.download_failed), 0, STATUS_FAILED)
+                updateNotification(getString(R.string.download_failed_reason, e.message), 0, true)
                 stopForeground(STOP_FOREGROUND_DETACH)
                 stopSelf()
             }
@@ -128,7 +128,7 @@ class DownloadService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("LimeSlice MP3 Download")
+            .setContentTitle(getString(R.string.notification_title))
             .setContentText(content)
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setProgress(100, progress, progress == 0)
@@ -141,7 +141,7 @@ class DownloadService : Service() {
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val serviceChannel = NotificationChannel(
-                CHANNEL_ID, "Download Service Channel",
+                CHANNEL_ID, getString(R.string.notification_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             )
             val manager = getSystemService(NotificationManager::class.java)
