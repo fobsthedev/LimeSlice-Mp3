@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LimeSlice Mp3</string>
+
+        <string name="downloading_progress">Downloading…%1$d%%</string>
+        <string name="download_complete">Download complete</string>
+        <string name="download_failed">Download failed</string>
+        <string name="download_failed_reason">Download failed: %1$s</string>
+        <string name="enter_download_url">Enter a download URL</string>
+        <string name="download_started">Download started</string>
+
+</resources>
