@@ -3,7 +3,7 @@
 
   <h1>Lime<span>Slice</span> Mp3</h1>
 
-  <i>Squeeze the audio out of any video.</i>
+  <i>Squeeze the audio out of any YouTube / Youtube Music video.</i>
 
   <br><br>
 
